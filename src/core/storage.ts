@@ -1,4 +1,5 @@
 import { meta } from './workspace'
+import { createSwitchboard } from '../domain/subtitle'
 import type { State } from './types'
 
 const key = meta.slug + ':workspace:v1'
@@ -8,7 +9,10 @@ export function readState(): State | undefined {
     const data = JSON.parse(localStorage.getItem(key) ?? 'null')
     if (!data || !Array.isArray(data.items) || !Array.isArray(data.runs) || !Array.isArray(data.handoffs)) return
     if (!['operator', 'reviewer', 'reader'].includes(data.role)) return
-    return data
+    if (!data.switchboard || typeof data.switchboard !== 'object') {
+      data.switchboard = createSwitchboard(data.items)
+    }
+    return data as State
   } catch {
     return undefined
   }

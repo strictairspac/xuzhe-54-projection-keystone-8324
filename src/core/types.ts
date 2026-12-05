@@ -16,4 +16,24 @@ export type Parameters = Record<string, InputValue>
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
 export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+
+export type SlotKey = 'main' | 'backup'
+export type SlotPhase = 'opening' | 'late-pre-move' | 'post-move'
+export type SlotStatus = 'measured' | 'pending'
+export type SlotMeasurement = { phase: SlotPhase; corners: string; aspect: string; at: string }
+export type FrameSlot = {
+  itemId: string
+  status: SlotStatus
+  corners: string
+  aspect: string
+  current: SlotMeasurement | null
+  history: SlotMeasurement[]
+}
+export type SubtitleBox = { x: number; y: number; width: number; height: number }
+export type Switchboard = {
+  wall: { width: number; height: number }
+  box: SubtitleBox
+  slots: Record<SlotKey, FrameSlot>
+}
+
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role; switchboard: Switchboard }

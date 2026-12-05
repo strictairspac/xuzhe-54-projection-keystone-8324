@@ -5,6 +5,7 @@ import { meta, rowTime } from '../core/workspace'
 import { useWorkspace, workspace } from '../store'
 import ResultPanel from '../components/ResultPanel.vue'
 import SectionHead from '../components/SectionHead.vue'
+import SwitchboardPanel from '../components/SwitchboardPanel.vue'
 
 const app = useWorkspace()
 const selected = ref('')
@@ -21,7 +22,8 @@ function choose(id: string) {
 
 <template>
   <main>
-    <SectionHead :title="meta.modules[3]" hint="检查输入快照和演算结论，签发并导出交接凭证。" />
+    <SwitchboardPanel />
+    <SectionHead :title="meta.modules[3] + '凭证'" hint="检查输入快照和演算结论，签发并导出交接凭证。" />
     <div v-if="run" class="work-grid">
       <div class="result-stack">
         <section class="panel"><h2>演算历史</h2><div class="run-list">

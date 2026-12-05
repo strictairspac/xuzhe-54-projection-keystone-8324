@@ -36,3 +36,49 @@
 .plot-diagram polyline { stroke: var(--accent); stroke-width: 2.5px; fill: none; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .plot-diagram polyline[data-tone=neutral] { stroke: var(--muted); stroke-dasharray: 6 5; }
 .plot-diagram polyline[data-tone=warn] { stroke: var(--warn); }
+
+.switchboard { display: grid; gap: 20px; margin-bottom: 34px; }
+.decision-panel { border-inline-start: 5px solid var(--line); }
+.decision-panel[data-tone=good] { border-inline-start-color: var(--good); }
+.decision-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; }
+.decision-row h2 { display: flex; align-items: center; gap: 10px; font-size: 18px; }
+.decision-text { margin: 9px 0 0; font-size: 14px; }
+.switch-grid { display: grid; gap: 18px; grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.wall-heading { margin-top: 22px; }
+.slot-card { display: grid; gap: 14px; }
+.slot-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.slot-head h2 { margin-bottom: 0; font-size: 19px; }
+.slot-facts { display: grid; gap: 8px; margin: 0; }
+.slot-facts > div { display: grid; grid-template-columns: 84px 1fr; gap: 8px; align-items: baseline; }
+.slot-facts dt { color: var(--muted); font-size: 12px; }
+.slot-facts dd { margin: 0; font-size: 13px; overflow-wrap: anywhere; }
+.slot-facts code, .slot-history code { font-family: var(--code); font-size: 12px; overflow-wrap: anywhere; }
+.slot-verdict { padding: 10px 12px; font-size: 13px; border: 1px solid var(--line); }
+.slot-verdict[data-tone=good] { color: var(--good); border-color: var(--good); }
+.slot-verdict[data-tone=warn] { color: var(--warn); border-color: var(--warn); }
+.slot-actions { display: flex; gap: 9px; flex-wrap: wrap; }
+.slot-history { border-top: 1px solid var(--line); padding-top: 12px; }
+.slot-history h3 { font-size: 14px; margin-bottom: 8px; }
+.slot-history ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.slot-history li { display: grid; grid-template-columns: auto 1fr; gap: 4px 9px; align-items: center; }
+.slot-history li code, .slot-history li small { grid-column: 2; }
+.slot-history li[data-stale=true] { opacity: .85; }
+.slot-history li[data-stale=true] code { text-decoration: line-through; text-decoration-color: var(--warn); }
+
+.switch-diagram { display: block; width: 100%; max-height: 220px; background: var(--panel-strong); border: 1px solid var(--line); }
+.switch-diagram .wall { fill: none; stroke: var(--muted); stroke-width: 2; stroke-dasharray: 7 6; vector-effect: non-scaling-stroke; }
+.switch-diagram .frame { fill: color-mix(in oklch, var(--muted) 12%, transparent); stroke: var(--muted); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.switch-diagram .subtitle { stroke-width: 3; fill: color-mix(in oklch, var(--accent) 22%, transparent); stroke: var(--accent); vector-effect: non-scaling-stroke; }
+.switch-diagram .subtitle[data-tone=good] { stroke: var(--good); fill: color-mix(in oklch, var(--good) 22%, transparent); }
+.switch-diagram .subtitle[data-tone=warn] { stroke: var(--warn); fill: color-mix(in oklch, var(--warn) 24%, transparent); }
+.switch-diagram .diagram-note { fill: var(--muted); font-size: 12px; font-family: var(--code); }
+
+.remeasure-sheet { width: min(100%, 560px); }
+@media (max-width: 1080px) {
+  .switch-grid { grid-template-columns: 1fr 1fr; }
+  .switch-grid > .panel:first-child { grid-column: 1 / -1; }
+}
+@media (max-width: 720px) {
+  .decision-row, .switch-grid { grid-template-columns: minmax(0, 1fr); }
+  .switch-grid > .panel:first-child { grid-column: auto; }
+}
